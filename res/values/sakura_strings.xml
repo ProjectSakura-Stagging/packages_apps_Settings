@@ -22,4 +22,8 @@
      <!-- Hardware info -->
      <string name="platform_revision">Platform</string>
      <string name="total_ram">Total RAM</string>
+     
+     <!-- Sakura Settings -->
+     <string name="sakura_settings_dash_title">Sakura Config</string>
+     <string name="sakura_settings_summary">Feels like Spring</string>
 </resources>
