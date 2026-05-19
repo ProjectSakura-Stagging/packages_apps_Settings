@@ -95,6 +95,14 @@ class MobileNetworkPhoneNumberPreference(private val data: MobileNetworkData) :
             }
     }
 
+    override fun onCreate(context: PreferenceLifecycleContext) {
+        context.requirePreference<Preference>(key).onPreferenceClickListener =
+            Preference.OnPreferenceClickListener { p ->
+                p.summary = data.phoneNumberDataFlow.value.summary
+                return@OnPreferenceClickListener true
+            }
+    }
+
     @Suppress("UNCHECKED_CAST")
     class PhoneNumberStore(private val data: MobileNetworkData) :
         AbstractKeyedDataObservable<String>(), KeyValueStore {
