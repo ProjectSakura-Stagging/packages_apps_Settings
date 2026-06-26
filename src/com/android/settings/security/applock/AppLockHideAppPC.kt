@@ -18,6 +18,7 @@ package com.android.settings.security.applock
 
 import android.app.AxSandboxManager
 import android.content.Context
+import android.os.UserHandle
 
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
@@ -43,7 +44,7 @@ class AppLockHideAppPC(
     init {
         coroutineScope.launch {
             hideFromLauncher = withContext(Dispatchers.Default) {
-                appLockManager.hiddenPackages.any { it == packageName }
+                appLockManager.isPackageHidden(packageName, UserHandle.myUserId())
             }
             preference?.let {
                 updateState(it)
@@ -59,7 +60,7 @@ class AppLockHideAppPC(
         if (hideFromLauncher == checked) return false
         hideFromLauncher = checked
         coroutineScope.launch(Dispatchers.Default) {
-            appLockManager.setPackageHidden(packageName, hideFromLauncher)
+            appLockManager.setPackageHidden(packageName, hideFromLauncher, UserHandle.myUserId())
         }
         return true
     }

@@ -98,7 +98,7 @@ class AppLockSettingsPreferenceController(
         preference.apply {
             if (getAvailabilityStatus() == AVAILABLE) {
                 setEnabled(true)
-                summary = getSummaryForListSize(appLockManager.lockedPackages.size)
+                summary = getSummaryForListSize(appLockManager.getLockedPackages(UserHandle.myUserId()).size)
             } else {
                 setEnabled(false)
                 summary = mContext.getString(R.string.disabled_because_no_backup_security)

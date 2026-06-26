@@ -18,6 +18,7 @@ package com.android.settings.security.applock
 
 import android.app.AxSandboxManager
 import android.content.Context
+import android.os.UserHandle
 
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
@@ -43,7 +44,7 @@ class AppLockPackageProtectionPC(
     init {
         coroutineScope.launch {
             isProtected = withContext(Dispatchers.Default) {
-                appLockManager.lockedPackages.contains(packageName)
+                appLockManager.getLockedPackages(UserHandle.myUserId()).contains(packageName)
             }
             preference?.let {
                 updateState(it)
@@ -60,9 +61,9 @@ class AppLockPackageProtectionPC(
         isProtected = checked
         coroutineScope.launch(Dispatchers.Default) {
             if (isProtected) {
-                appLockManager.addLockedApp(packageName)
+                appLockManager.addLockedApp(packageName, UserHandle.myUserId())
             } else {
-                appLockManager.removeLockedApp(packageName)
+                appLockManager.removeLockedApp(packageName, UserHandle.myUserId())
             }
         }
         return true
