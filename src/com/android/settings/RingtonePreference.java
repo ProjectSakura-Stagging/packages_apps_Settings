@@ -120,6 +120,7 @@ public class RingtonePreference extends Preference {
      */
     public PhoneAccountHandle getPhoneAccountHandle() {
         return mPhoneAccountHandle;
+    }
 
     /**
      * Sets the slot id that this preference belongs to.
