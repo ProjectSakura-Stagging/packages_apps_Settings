@@ -111,7 +111,6 @@ public class WifiPrivacyPreferenceController2 extends BasePreferenceController i
     public static int translateWifiEntryPrivacyToPrefValue(@WifiEntry.Privacy int privacy) {
         Log.d("WifiMacRnd", "translateMacRandomizedValueToPrefValue called from", new Throwable());
         return switch (privacy) {
-            case WifiEntry.PRIVACY_RANDOMIZATION_ALWAYS -> PRIVACY_PREF_INDEX_PER_CONNECTION_RANDOMIZED_MAC;
             case WifiEntry.PRIVACY_RANDOMIZED_MAC -> PRIVACY_PREF_INDEX_PER_NETWORK_RANDOMIZED_MAC;
             case WifiEntry.PRIVACY_DEVICE_MAC -> PRIVACY_PREF_INDEX_DEVICE_MAC;
             default -> PRIVACY_PREF_INDEX_DEVICE_MAC;
@@ -129,8 +128,8 @@ public class WifiPrivacyPreferenceController2 extends BasePreferenceController i
         return switch (prefMacRandomized) {
             case PRIVACY_PREF_INDEX_DEVICE_MAC -> WifiConfiguration.RANDOMIZATION_NONE;
             case PRIVACY_PREF_INDEX_PER_NETWORK_RANDOMIZED_MAC -> WifiConfiguration.RANDOMIZATION_PERSISTENT;
-            case PRIVACY_PREF_INDEX_PER_CONNECTION_RANDOMIZED_MAC -> WifiConfiguration.RANDOMIZATION_ALWAYS;
-            default -> WifiConfiguration.RANDOMIZATION_ALWAYS;
+            case PRIVACY_PREF_INDEX_PER_CONNECTION_RANDOMIZED_MAC -> WifiConfiguration.RANDOMIZATION_NON_PERSISTENT;
+            default -> WifiConfiguration.RANDOMIZATION_NONE;
         };
     }
 

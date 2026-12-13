@@ -3,13 +3,11 @@ package com.android.settings.deviceinfo.firmwareversion
 import android.content.Context
 import androidx.preference.Preference
 import com.android.settings.R
-import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.preference.PreferenceBinding
 
 class LogoPreference :
     PreferenceMetadata,
-    PreferenceAvailabilityProvider,
     PreferenceBinding {
 
     override val key: String
@@ -19,7 +17,8 @@ class LogoPreference :
     override val title: Int
         get() = 0
 
-    override fun isAvailable(context: Context) = true
+    override val purpose: Int
+        get() = R.string.os_firmware_version_purpose
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)

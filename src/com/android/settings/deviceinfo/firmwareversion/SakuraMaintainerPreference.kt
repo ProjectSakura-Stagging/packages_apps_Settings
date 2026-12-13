@@ -22,7 +22,6 @@ import android.os.Build
 import android.os.SystemProperties
 import androidx.preference.Preference
 import com.android.settings.R
-import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.PreferenceSummaryProvider
 import com.android.settingslib.preference.PreferenceBinding
@@ -30,7 +29,6 @@ import com.android.settingslib.preference.PreferenceBinding
 class SakuraMaintainerPreference :
     PreferenceMetadata,
     PreferenceSummaryProvider,
-    PreferenceAvailabilityProvider,
     PreferenceBinding {
 
     override val key: String
@@ -47,7 +45,8 @@ class SakuraMaintainerPreference :
         return "$deviceMaintainer"
     }
 
-    override fun isAvailable(context: Context) = true
+    override val purpose: Int
+        get() = R.string.os_firmware_version_purpose
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
